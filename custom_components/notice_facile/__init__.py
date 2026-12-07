@@ -35,7 +35,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
         async_get_clientsession(hass),
         user_agent=(
             f"HomeAssistant-NoticeFacile/{integration.version} "
-            "(+https://github.com/notice-facile/ha-notice-facile)"
+            "(+https://github.com/noticefacile/ha-notice-facile)"
         ),
     )
     language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))

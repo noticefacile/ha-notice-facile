@@ -39,7 +39,7 @@ bibliothèque gratuite de modes d'emploi en de nombreuses langues, via son API p
 2. Cherchez **Notice Facile** et téléchargez-la.
    Tant que l'intégration n'est pas dans la liste par défaut de HACS, ajoutez d'abord le
    dépôt personnalisé : menu de HACS (trois points) > *Dépôts personnalisés* >
-   `https://github.com/notice-facile/ha-notice-facile`, type *Intégration*.
+   `https://github.com/noticefacile/ha-notice-facile`, type *Intégration*.
 3. Redémarrez Home Assistant.
 
 ### À la main

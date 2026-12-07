@@ -1,8 +1,8 @@
 # Notice Facile for Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Validate](https://github.com/notice-facile/ha-notice-facile/actions/workflows/validate.yml/badge.svg)](https://github.com/notice-facile/ha-notice-facile/actions/workflows/validate.yml)
-[![Tests](https://github.com/notice-facile/ha-notice-facile/actions/workflows/tests.yml/badge.svg)](https://github.com/notice-facile/ha-notice-facile/actions/workflows/tests.yml)
+[![Validate](https://github.com/noticefacile/ha-notice-facile/actions/workflows/validate.yml/badge.svg)](https://github.com/noticefacile/ha-notice-facile/actions/workflows/validate.yml)
+[![Tests](https://github.com/noticefacile/ha-notice-facile/actions/workflows/tests.yml/badge.svg)](https://github.com/noticefacile/ha-notice-facile/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 *[Version française](README.fr.md)*
@@ -43,7 +43,7 @@ user manuals in many languages, through its public API.
 2. Search for **Notice Facile** and download it.
    While the integration is not yet in the HACS default list, add it first as a custom
    repository: HACS menu (three dots) > *Custom repositories* >
-   `https://github.com/notice-facile/ha-notice-facile`, type *Integration*.
+   `https://github.com/noticefacile/ha-notice-facile`, type *Integration*.
 3. Restart Home Assistant.
 
 ### Manual
