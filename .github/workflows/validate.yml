@@ -25,5 +25,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Remove this line once the icon is merged in home-assistant/brands.
-          ignore: brands
