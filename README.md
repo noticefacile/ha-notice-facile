@@ -9,7 +9,7 @@
 
 Where is the manual of the dishwasher again? This integration looks at the devices
 Home Assistant already knows (their **manufacturer** and **model**), finds the matching
-user manual and adds a **Manual** sensor to each device, with a direct link to it.
+user manual and makes it one click away from the device page.
 
 Manuals come from [Notice Facile](https://www.notice-facile.com), a free library of
 user manuals in many languages, through its public API.
@@ -20,9 +20,13 @@ user manuals in many languages, through its public API.
 
 ## Features
 
+- A **"... manual" device** connected to each device that has a known manual: it is
+  listed under *Connected devices* on the device page, and its **Visit** button opens the
+  manual. All of them are also listed on the Notice Facile integration page.
 - One **Manual** sensor per device that has a known manual, attached to the device
   itself (Diagnostic section of the device page). The state is the manual title, the
   `url` attribute is the link to the manual page.
+- A ready-made **dashboard card** listing every manual with a link.
 - Manual pages in **your language** (English, French, German, Spanish, Italian, Dutch,
   Polish, Portuguese). When a manual only exists in another language, the page is still
   shown in your language.
@@ -60,13 +64,29 @@ That's all. Lookups start once Home Assistant has finished starting. With 100 de
 the first pass takes a few minutes (one request every 2 seconds at most); after that,
 results come from the cache.
 
-The language can be changed later with **Configure** on the integration card.
+The language can be changed later with **Configure** on the integration card. The
+manual devices can be turned off there as well (the sensors stay).
 
 ## Usage
 
-### On the device page
+### Open a manual in one click
 
-Each device with a known manual gets a sensor such as `sensor.dishwasher_manual`:
+Each device with a known manual gets a connected device named after it, for example
+*Dishwasher manual*:
+
+1. Open the device page (*Settings > Devices & services > Devices*, or from an entity).
+2. Under **Connected devices**, click *Dishwasher manual*.
+3. Click **Visit**: the manual opens in a new tab.
+
+The page of *Notice Facile* in *Settings > Devices & services* lists all the manual
+devices, each with its **Visit** button. These devices have no entities and the original
+devices are not modified. A manual device takes the area of its device when it is
+created.
+
+### The Manual sensor
+
+Each device with a known manual also gets a sensor such as `sensor.dishwasher_manual`.
+In its dialog, the link under *Attributes* is clickable.
 
 | | |
 |---|---|
@@ -86,14 +106,24 @@ dashboards.
 
 ### A dashboard card with every manual
 
-Add a **Markdown** card with this content:
+Add a **Markdown** card (edit the dashboard, *Add card*, *Markdown*, then *Show code
+editor*) and paste:
 
-```jinja
-{% for e in integration_entities('notice_facile') | sort %}
-{%- set name = device_attr(e, 'name_by_user') or device_attr(e, 'name') %}
-- [{{ name }}]({{ state_attr(e, 'url') }}) {{ states(e) }}
-{% endfor %}
+```yaml
+type: markdown
+title: Manuals
+content: |
+  {%- set ns = namespace(rows=[]) %}
+  {%- for e in integration_entities('notice_facile') if state_attr(e, 'url') %}
+  {%- set name = device_attr(e, 'name_by_user') or device_attr(e, 'name') or states(e) %}
+  {%- set ns.rows = ns.rows + [{'name': name, 'url': state_attr(e, 'url'), 'title': states(e)}] %}
+  {%- endfor %}
+  {%- for r in ns.rows | sort(attribute='name') %}
+  - [{{ r.name }}]({{ r.url }}) {{ r.title }}
+  {%- endfor %}
 ```
+
+Every device with a manual is listed by name, sorted, with a link to its manual.
 
 <p align="center">
   <img src="docs/images/manuals-card.svg" alt="Markdown card listing all manuals (mockup)" width="380">
@@ -189,12 +219,12 @@ per IP). If the API answers *429 Too Many Requests*, lookups pause for the reque
   gear, heat pumps...), a manual was found for 78 % of them in English, 81 % in German and
   85 % in French, with 1.1 to 2.5 requests per device on the first pass (the English
   fallback costs extra requests in other languages).
-- The manual text itself is not downloaded: the sensor links to the manual page.
+- The manual text itself is not downloaded: the integration links to the manual page.
 
 ## Removal
 
-Delete the integration from **Settings > Devices & services**. The Manual sensors are
-removed; the devices themselves are not affected. With HACS, then remove the repository.
+Delete the integration from **Settings > Devices & services**. The Manual sensors and
+the manual devices are removed; your devices themselves are not affected. With HACS, then remove the repository.
 
 ## Development
 

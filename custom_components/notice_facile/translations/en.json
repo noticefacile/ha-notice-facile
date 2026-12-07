@@ -22,12 +22,19 @@
         "title": "Notice Facile options",
         "description": "Finds the user manual of each of your devices (from its brand and model) on notice-facile.com. Only the brand and model are sent.",
         "data": {
-          "language": "Language"
+          "language": "Language",
+          "manual_devices": "Manual devices"
         },
         "data_description": {
-          "language": "Language of the manual pages. If a manual is not available in this language, the English one is used and the page is shown in your language."
+          "language": "Language of the manual pages. If a manual is not available in this language, the English one is used and the page is shown in your language.",
+          "manual_devices": "Adds a \"… manual\" device, connected to each device that has a manual. The Visit button on its page opens the manual."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "{device} manual"
     }
   },
   "entity": {

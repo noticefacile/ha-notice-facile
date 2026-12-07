@@ -12,25 +12,40 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
 )
 import voluptuous as vol
 
-from .const import CONF_LANGUAGE, DEFAULT_LANGUAGE, DOMAIN, LANGUAGES
+from .const import (
+    CONF_LANGUAGE,
+    CONF_MANUAL_DEVICES,
+    DEFAULT_LANGUAGE,
+    DEFAULT_MANUAL_DEVICES,
+    DOMAIN,
+    LANGUAGES,
+)
+
+LANGUAGE_SELECTOR = SelectSelector(
+    SelectSelectorConfig(
+        options=LANGUAGES,
+        translation_key="language",
+        mode=SelectSelectorMode.DROPDOWN,
+    )
+)
 
 
 def _language_schema(default: str) -> vol.Schema:
+    return vol.Schema({vol.Required(CONF_LANGUAGE, default=default): LANGUAGE_SELECTOR})
+
+
+def _options_schema(language: str, manual_devices: bool) -> vol.Schema:
     return vol.Schema(
         {
-            vol.Required(CONF_LANGUAGE, default=default): SelectSelector(
-                SelectSelectorConfig(
-                    options=LANGUAGES,
-                    translation_key="language",
-                    mode=SelectSelectorMode.DROPDOWN,
-                )
-            )
+            vol.Required(CONF_LANGUAGE, default=language): LANGUAGE_SELECTOR,
+            vol.Required(CONF_MANUAL_DEVICES, default=manual_devices): BooleanSelector(),
         }
     )
 
@@ -57,7 +72,7 @@ class NoticeFacileConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class NoticeFacileOptionsFlow(OptionsFlow):
-    """Change the language after setup."""
+    """Change the language and the manual devices after setup."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Manage the options."""
@@ -67,4 +82,7 @@ class NoticeFacileOptionsFlow(OptionsFlow):
         current = self.config_entry.options.get(
             CONF_LANGUAGE, self.config_entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE)
         )
-        return self.async_show_form(step_id="init", data_schema=_language_schema(current))
+        manual_devices = self.config_entry.options.get(CONF_MANUAL_DEVICES, DEFAULT_MANUAL_DEVICES)
+        return self.async_show_form(
+            step_id="init", data_schema=_options_schema(current, manual_devices)
+        )

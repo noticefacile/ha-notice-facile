@@ -22,12 +22,19 @@
         "title": "Opcje Notice Facile",
         "description": "Wyszukuje instrukcję obsługi każdego urządzenia (na podstawie marki i modelu) w serwisie notice-facile.com. Wysyłane są tylko marka i model.",
         "data": {
-          "language": "Język"
+          "language": "Język",
+          "manual_devices": "Urządzenia instrukcji"
         },
         "data_description": {
-          "language": "Język stron z instrukcjami. Jeśli instrukcja nie istnieje w tym języku, używana jest wersja angielska, a strona wyświetla się w Twoim języku."
+          "language": "Język stron z instrukcjami. Jeśli instrukcja nie istnieje w tym języku, używana jest wersja angielska, a strona wyświetla się w Twoim języku.",
+          "manual_devices": "Dodaje urządzenie „Instrukcja …”, połączone z każdym urządzeniem, które ma instrukcję. Link na jego stronie otwiera instrukcję."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "Instrukcja {device}"
     }
   },
   "entity": {

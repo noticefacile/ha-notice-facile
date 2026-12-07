@@ -22,12 +22,19 @@
         "title": "Opties van Notice Facile",
         "description": "Zoekt de handleiding van elk apparaat (op basis van merk en model) op notice-facile.com. Alleen merk en model worden verstuurd.",
         "data": {
-          "language": "Taal"
+          "language": "Taal",
+          "manual_devices": "Handleidingapparaten"
         },
         "data_description": {
-          "language": "Taal van de handleidingpagina's. Bestaat een handleiding niet in deze taal, dan wordt de Engelse gebruikt en wordt de pagina in jouw taal getoond."
+          "language": "Taal van de handleidingpagina's. Bestaat een handleiding niet in deze taal, dan wordt de Engelse gebruikt en wordt de pagina in jouw taal getoond.",
+          "manual_devices": "Voegt een apparaat \"Handleiding …\" toe, verbonden met elk apparaat dat een handleiding heeft. De link op de pagina opent de handleiding."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "Handleiding {device}"
     }
   },
   "entity": {

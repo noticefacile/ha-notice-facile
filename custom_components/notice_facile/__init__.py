@@ -5,13 +5,20 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
 from homeassistant.core import CoreState, Event, HomeAssistant
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
 from .api import NoticeFacileClient
-from .const import CONF_LANGUAGE, DEFAULT_LANGUAGE, DOMAIN
+from .const import (
+    CONF_LANGUAGE,
+    CONF_MANUAL_DEVICES,
+    DEFAULT_LANGUAGE,
+    DEFAULT_MANUAL_DEVICES,
+    DOMAIN,
+)
+from .devices import ManualDevices, parent_device_id
 from .manager import NoticeFacileManager
 from .services import async_setup_services
 
@@ -43,6 +50,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
     await manager.async_setup()
     entry.runtime_data = manager
 
+    manual_devices = ManualDevices(hass, manager, entry.entry_id)
+    if entry.options.get(CONF_MANUAL_DEVICES, DEFAULT_MANUAL_DEVICES):
+        await manual_devices.async_setup()
+        entry.async_on_unload(manual_devices.async_unload)
+    else:
+        manual_devices.async_remove_all()
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     # Network lookups only start once Home Assistant is fully started, so
@@ -62,8 +76,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
     return True
 
 
+async def async_remove_config_entry_device(
+    hass: HomeAssistant, entry: NoticeFacileConfigEntry, device_entry: dr.DeviceEntry
+) -> bool:
+    """Allow removing a manual device only when its device has no manual any more."""
+    parent_id = parent_device_id(device_entry)
+    return parent_id is None or entry.runtime_data.matches.get(parent_id) is None
+
+
 async def _async_update_listener(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> None:
-    """Reload when the language is changed."""
+    """Reload when an option is changed."""
     await hass.config_entries.async_reload(entry.entry_id)
 
 

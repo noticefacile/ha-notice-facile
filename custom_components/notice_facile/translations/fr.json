@@ -22,12 +22,19 @@
         "title": "Options de Notice Facile",
         "description": "Trouve la notice d'utilisation de chacun de vos appareils (d'après sa marque et son modèle) sur notice-facile.com. Seuls la marque et le modèle sont envoyés.",
         "data": {
-          "language": "Langue"
+          "language": "Langue",
+          "manual_devices": "Appareils notice"
         },
         "data_description": {
-          "language": "Langue des pages de notices. Si une notice n'existe pas dans cette langue, la version anglaise est utilisée et la page s'affiche dans votre langue."
+          "language": "Langue des pages de notices. Si une notice n'existe pas dans cette langue, la version anglaise est utilisée et la page s'affiche dans votre langue.",
+          "manual_devices": "Ajoute un appareil « Notice … », connecté à chaque appareil qui a une notice. Le lien de sa page ouvre la notice."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "Notice {device}"
     }
   },
   "entity": {

@@ -11,6 +11,11 @@ API_BASE_URL: Final = "https://www.notice-facile.com/api/v1"
 ATTRIBUTION: Final = "Manuals provided by notice-facile.com"
 
 CONF_LANGUAGE: Final = "language"
+# Add a "<device> manual" device, connected to each device that has a manual,
+# whose "Visit" button opens the manual page.
+CONF_MANUAL_DEVICES: Final = "manual_devices"
+DEFAULT_MANUAL_DEVICES: Final = True
+MANUFACTURER: Final = "Notice Facile"
 
 # Languages offered in the configuration flow (manual page language).
 LANGUAGES: Final = ["en", "fr", "de", "es", "it", "nl", "pl", "pt"]

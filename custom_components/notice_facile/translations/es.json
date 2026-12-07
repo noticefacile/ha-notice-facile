@@ -22,12 +22,19 @@
         "title": "Opciones de Notice Facile",
         "description": "Encuentra el manual de usuario de cada uno de tus dispositivos (por su marca y modelo) en notice-facile.com. Solo se envían la marca y el modelo.",
         "data": {
-          "language": "Idioma"
+          "language": "Idioma",
+          "manual_devices": "Dispositivos manual"
         },
         "data_description": {
-          "language": "Idioma de las páginas de manuales. Si un manual no existe en este idioma, se usa el inglés y la página se muestra en tu idioma."
+          "language": "Idioma de las páginas de manuales. Si un manual no existe en este idioma, se usa el inglés y la página se muestra en tu idioma.",
+          "manual_devices": "Añade un dispositivo «Manual …», conectado a cada dispositivo que tiene un manual. El enlace de su página abre el manual."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "Manual {device}"
     }
   },
   "entity": {

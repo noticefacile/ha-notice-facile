@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -30,6 +30,12 @@ async def async_setup_entry(
     """Create a manual sensor for every device with a manual."""
     manager = entry.runtime_data
     created: set[str] = set()
+
+    # Sensors of devices removed while the integration was not running.
+    ent_reg = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(ent_reg, entry.entry_id):
+        if entity.domain == "sensor" and entity.device_id is None:
+            ent_reg.async_remove(entity.entity_id)
 
     @callback
     def _async_add(device_ids: list[str]) -> None:
@@ -101,6 +107,19 @@ class ManualSensor(SensorEntity):
             "match": "exact" if match.score >= 100 else "close",
             "language": self._manager.language,
         }
+
+    @callback
+    def async_registry_entry_updated(self) -> None:
+        """Remove the sensor once Home Assistant detached it from a removed device."""
+        if self.registry_entry is not None and self.registry_entry.device_id is None:
+            # Not right away: Home Assistant is still processing this update.
+            self.hass.loop.call_soon(self._async_remove_from_registry)
+
+    @callback
+    def _async_remove_from_registry(self) -> None:
+        ent_reg = er.async_get(self.hass)
+        if ent_reg.async_get(self.entity_id) is not None:
+            ent_reg.async_remove(self.entity_id)
 
     async def async_added_to_hass(self) -> None:
         """Follow updates of the manager."""

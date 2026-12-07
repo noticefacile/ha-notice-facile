@@ -4,8 +4,7 @@
 
 Où est passée la notice du lave-vaisselle ? Cette intégration parcourt les appareils que
 Home Assistant connaît déjà (leur **fabricant** et leur **modèle**), trouve la notice
-d'utilisation correspondante et ajoute à chaque appareil un capteur **Notice** avec le lien
-direct.
+d'utilisation correspondante et la met à un clic de la page de l'appareil.
 
 Les notices proviennent de [Notice Facile](https://www.notice-facile.com), une
 bibliothèque gratuite de modes d'emploi en de nombreuses langues, via son API publique.
@@ -16,9 +15,13 @@ bibliothèque gratuite de modes d'emploi en de nombreuses langues, via son API p
 
 ## Fonctions
 
+- Un **appareil « Notice ... »** connecté à chaque appareil dont la notice est connue :
+  il apparaît dans *Appareils connectés* sur la page de l'appareil, et son bouton
+  **Visiter** ouvre la notice. Tous sont aussi listés sur la page de l'intégration.
 - Un capteur **Notice** par appareil dont la notice est connue, rattaché à l'appareil
   lui-même (section *Diagnostic* de la page de l'appareil). L'état est le titre de la
   notice, l'attribut `url` est le lien vers la page de la notice.
+- Une **carte de tableau de bord** prête à coller, qui liste toutes les notices avec leur lien.
 - Pages de notices dans **votre langue** (français, anglais, allemand, espagnol, italien,
   néerlandais, polonais, portugais). Si une notice n'existe que dans une autre langue, la
   page s'affiche quand même dans la vôtre.
@@ -56,21 +59,47 @@ configuration Home Assistant, puis redémarrez.
 C'est tout. Les recherches commencent une fois Home Assistant démarré. Avec 100 appareils,
 le premier passage prend quelques minutes (au plus une requête toutes les 2 secondes) ;
 ensuite, tout vient du cache. La langue se change avec **Configurer** sur la carte de
-l'intégration.
+l'intégration ; les appareils « Notice » peuvent y être désactivés (les capteurs restent).
 
 ## Utilisation
 
-Chaque appareil dont la notice est connue reçoit un capteur « Notice » (catégorie
+### Ouvrir une notice en un clic
+
+Chaque appareil dont la notice est connue reçoit un appareil connecté à son nom, par
+exemple *Notice Lave-vaisselle* :
+
+1. Ouvrez la page de l'appareil.
+2. Dans **Appareils connectés**, cliquez sur *Notice Lave-vaisselle*.
+3. Cliquez sur **Visiter** : la notice s'ouvre dans un nouvel onglet.
+
+La page de *Notice Facile* dans *Paramètres > Appareils et services* liste tous ces
+appareils, chacun avec son bouton **Visiter**. Ils n'ont pas d'entités et vos appareils ne
+sont pas modifiés.
+
+### Le capteur Notice
+
+Chaque appareil dont la notice est connue reçoit aussi un capteur « Notice » (catégorie
 *Diagnostic*), dont l'état est le titre de la notice, avec les attributs `url`, `brand`, `model`, `category`,
-`document_languages`, `match` (`exact` ou `close`), `manual_id` et `language`.
+`document_languages`, `match` (`exact` ou `close`), `manual_id` et `language`. Dans sa
+fenêtre, le lien sous *Attributs* est cliquable.
 
-Carte **Markdown** listant toutes les notices :
+### Carte listant toutes les notices
 
-```jinja
-{% for e in integration_entities('notice_facile') | sort %}
-{%- set name = device_attr(e, 'name_by_user') or device_attr(e, 'name') %}
-- [{{ name }}]({{ state_attr(e, 'url') }}) {{ states(e) }}
-{% endfor %}
+Ajoutez une carte **Markdown** (modifier le tableau de bord, *Ajouter une carte*,
+*Markdown*, puis *Afficher l'éditeur de code*) et collez :
+
+```yaml
+type: markdown
+title: Notices
+content: |
+  {%- set ns = namespace(rows=[]) %}
+  {%- for e in integration_entities('notice_facile') if state_attr(e, 'url') %}
+  {%- set name = device_attr(e, 'name_by_user') or device_attr(e, 'name') or states(e) %}
+  {%- set ns.rows = ns.rows + [{'name': name, 'url': state_attr(e, 'url'), 'title': states(e)}] %}
+  {%- endfor %}
+  {%- for r in ns.rows | sort(attribute='name') %}
+  - [{{ r.name }}]({{ r.url }}) {{ r.title }}
+  {%- endfor %}
 ```
 
 Action `notice_facile.lookup` (avec variable de réponse) :

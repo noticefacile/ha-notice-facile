@@ -16,6 +16,7 @@ from pytest_homeassistant_custom_component.common import (
 )
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
+from custom_components.notice_facile.compat import device_config_entries
 from custom_components.notice_facile.const import CONF_LANGUAGE, DOMAIN
 
 from .conftest import (
@@ -65,7 +66,7 @@ async def test_manual_sensor_attached_to_device(
 
     # The device still belongs only to its own integration.
     device = dr.async_get(hass).async_get(device.id)
-    assert device.config_entries == {other_entry.entry_id}
+    assert device_config_entries(device) == {other_entry.entry_id}
     # One request for one device.
     assert aioclient_mock.call_count == 1
 
@@ -272,3 +273,17 @@ async def test_old_cache_entries_are_purged(
     }
     await setup_entry(hass, mock_entry)
     assert mock_entry.runtime_data.cache_summary() == {}
+
+
+async def test_orphan_sensors_removed_at_startup(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, mock_entry: MockConfigEntry
+) -> None:
+    """A sensor whose device was removed while Notice Facile was stopped is removed."""
+    mock_entry.add_to_hass(hass)
+    ent_reg = er.async_get(hass)
+    orphan = ent_reg.async_get_or_create(
+        "sensor", DOMAIN, "gone_manual", config_entry=mock_entry, suggested_object_id="gone"
+    )
+    assert await hass.config_entries.async_setup(mock_entry.entry_id)
+    await drain(hass)
+    assert ent_reg.async_get(orphan.entity_id) is None

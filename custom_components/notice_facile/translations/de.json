@@ -22,12 +22,19 @@
         "title": "Notice Facile Optionen",
         "description": "Findet die Bedienungsanleitung jedes Geräts (anhand von Hersteller und Modell) auf notice-facile.com. Es werden nur Hersteller und Modell übertragen.",
         "data": {
-          "language": "Sprache"
+          "language": "Sprache",
+          "manual_devices": "Anleitungsgeräte"
         },
         "data_description": {
-          "language": "Sprache der Anleitungsseiten. Gibt es eine Anleitung nicht in dieser Sprache, wird die englische verwendet und die Seite in Ihrer Sprache angezeigt."
+          "language": "Sprache der Anleitungsseiten. Gibt es eine Anleitung nicht in dieser Sprache, wird die englische verwendet und die Seite in Ihrer Sprache angezeigt.",
+          "manual_devices": "Fügt ein Gerät „Anleitung …“ hinzu, das mit jedem Gerät mit Anleitung verbunden ist. Der Link auf seiner Seite öffnet die Anleitung."
         }
       }
+    }
+  },
+  "device": {
+    "manual": {
+      "name": "Anleitung {device}"
     }
   },
   "entity": {

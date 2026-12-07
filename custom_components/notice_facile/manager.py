@@ -9,13 +9,14 @@ import logging
 from typing import Any
 
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .api import NoticeFacileClient, NoticeFacileError, NoticeFacileRateLimited
+from .compat import all_devices, device_config_entries
 from .const import (
     CACHE_PURGE_AFTER,
     CACHE_TTL_ERROR,
@@ -142,7 +143,7 @@ class NoticeFacileManager:
             or checked < horizon
         ]:
             del self._cache[key]
-        for device in dr.async_get(self.hass).devices.values():
+        for device in all_devices(dr.async_get(self.hass)):
             self._async_consider(device, from_startup=True)
 
     @callback
@@ -190,7 +191,7 @@ class NoticeFacileManager:
     @callback
     def _async_consider(self, device: dr.DeviceEntry, from_startup: bool = False) -> None:
         """Use a fresh cache entry for a device, or queue a lookup."""
-        if device.disabled or device.config_entries == {self.entry_id}:
+        if device.disabled or device_config_entries(device) == {self.entry_id}:
             return
         query = self.device_query(device)
         if query is None:
@@ -228,13 +229,10 @@ class NoticeFacileManager:
         action = event.data["action"]
         device_id = event.data["device_id"]
         if action == "remove":
+            # Home Assistant detaches the manual sensor from the removed device;
+            # the sensor then removes itself (see ManualSensor).
             self.matches.pop(device_id, None)
             self._queue.pop(device_id, None)
-            # The manual sensor is not owned by the device's integration, so
-            # Home Assistant only detaches it: remove it ourselves.
-            ent_reg = er.async_get(self.hass)
-            if entity_id := ent_reg.async_get_entity_id("sensor", DOMAIN, f"{device_id}_manual"):
-                ent_reg.async_remove(entity_id)
             return
         if action == "update" and not {
             "manufacturer",
@@ -248,7 +246,7 @@ class NoticeFacileManager:
 
     @callback
     def _async_periodic_refresh(self, _now: datetime) -> None:
-        for device in dr.async_get(self.hass).devices.values():
+        for device in all_devices(dr.async_get(self.hass)):
             self._async_consider(device)
 
     @callback
