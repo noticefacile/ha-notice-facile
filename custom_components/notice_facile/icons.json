@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "manual": {
+        "default": "mdi:book-open-page-variant"
+      }
+    }
+  },
+  "services": {
+    "lookup": {
+      "service": "mdi:book-search"
+    }
+  }
+}

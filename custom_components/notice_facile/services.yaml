@@ -1,0 +1,30 @@
+lookup:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+    brand:
+      required: false
+      example: "Bosch"
+      selector:
+        text:
+    model:
+      required: false
+      example: "SMV4HCX48E"
+      selector:
+        text:
+    language:
+      required: false
+      selector:
+        select:
+          translation_key: language
+          options:
+            - "en"
+            - "fr"
+            - "de"
+            - "es"
+            - "it"
+            - "nl"
+            - "pl"
+            - "pt"

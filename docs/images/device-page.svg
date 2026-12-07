@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Roboto, 'Segoe UI', Arial, sans-serif">
+  <title>Mockup: a dishwasher device page in Home Assistant with the Manual sensor</title>
+  <rect width="720" height="380" fill="#fafafa"/>
+  <rect width="720" height="56" fill="#03a9f4"/>
+  <text x="24" y="35" font-size="20" fill="#fff">Dishwasher</text>
+  <text x="696" y="35" font-size="13" fill="#e1f5fe" text-anchor="end">Bosch SMV4HCX48E · Home Connect</text>
+
+  <rect x="24" y="76" width="330" height="140" rx="12" fill="#fff" stroke="#e0e0e0"/>
+  <text x="44" y="106" font-size="15" font-weight="500" fill="#212121">Device info</text>
+  <text x="44" y="134" font-size="13" fill="#616161">SMV4HCX48E</text>
+  <text x="44" y="156" font-size="13" fill="#616161">by Bosch</text>
+  <text x="44" y="190" font-size="13" fill="#03a9f4">VISIT · DOWNLOAD DIAGNOSTICS</text>
+
+  <rect x="374" y="76" width="322" height="140" rx="12" fill="#fff" stroke="#e0e0e0"/>
+  <text x="394" y="106" font-size="15" font-weight="500" fill="#212121">Controls</text>
+  <text x="394" y="138" font-size="13" fill="#424242">Power</text>
+  <rect x="640" y="126" width="36" height="16" rx="8" fill="#03a9f4"/>
+  <circle cx="668" cy="134" r="10" fill="#fff" stroke="#bdbdbd"/>
+  <text x="394" y="172" font-size="13" fill="#424242">Program</text>
+  <text x="676" y="172" font-size="13" fill="#757575" text-anchor="end">Eco 50 °C</text>
+
+  <rect x="24" y="236" width="672" height="124" rx="12" fill="#fff" stroke="#e0e0e0"/>
+  <text x="44" y="266" font-size="15" font-weight="500" fill="#212121">Diagnostic</text>
+  <rect x="34" y="282" width="652" height="44" rx="8" fill="#e1f5fe"/>
+  <g transform="translate(48,292)" fill="#0288d1">
+    <path d="M3 2h9a3 3 0 0 1 3 3v17a2 2 0 0 0-2-2H3z" />
+    <path d="M27 2h-9a3 3 0 0 0-3 3v17a2 2 0 0 1 2-2h10z" opacity=".7"/>
+  </g>
+  <text x="90" y="309" font-size="14" fill="#212121">Dishwasher Manual</text>
+  <text x="672" y="309" font-size="14" fill="#212121" text-anchor="end">BOSCH SMV4HCX48E</text>
+  <text x="44" y="348" font-size="12" fill="#9e9e9e">Manuals provided by notice-facile.com</text>
+  <text x="696" y="374" font-size="10" fill="#bdbdbd" text-anchor="end">Mockup</text>
+</svg>

@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notice Facile",
+        "description": "Zoekt de handleiding van elk apparaat (op basis van merk en model) op notice-facile.com. Alleen merk en model worden verstuurd.",
+        "data": {
+          "language": "Taal"
+        },
+        "data_description": {
+          "language": "Taal van de handleidingpagina's. Bestaat een handleiding niet in deze taal, dan wordt de Engelse gebruikt en wordt de pagina in jouw taal getoond."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Notice Facile is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties van Notice Facile",
+        "description": "Zoekt de handleiding van elk apparaat (op basis van merk en model) op notice-facile.com. Alleen merk en model worden verstuurd.",
+        "data": {
+          "language": "Taal"
+        },
+        "data_description": {
+          "language": "Taal van de handleidingpagina's. Bestaat een handleiding niet in deze taal, dan wordt de Engelse gebruikt en wordt de pagina in jouw taal getoond."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "manual": {
+        "name": "Handleiding",
+        "state_attributes": {
+          "url": {
+            "name": "Link"
+          },
+          "manual_id": {
+            "name": "Handleiding-ID"
+          },
+          "brand": {
+            "name": "Merk"
+          },
+          "model": {
+            "name": "Model"
+          },
+          "category": {
+            "name": "Categorie"
+          },
+          "document_languages": {
+            "name": "Talen van het document"
+          },
+          "match": {
+            "name": "Overeenkomst",
+            "state": {
+              "exact": "Exact",
+              "close": "Vergelijkbaar"
+            }
+          },
+          "language": {
+            "name": "Taal"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "Engels",
+        "fr": "Frans",
+        "de": "Duits",
+        "es": "Spaans",
+        "it": "Italiaans",
+        "nl": "Nederlands",
+        "pl": "Pools",
+        "pt": "Portugees"
+      }
+    }
+  },
+  "services": {
+    "lookup": {
+      "name": "Handleiding zoeken",
+      "description": "Zoekt de handleiding van een apparaat, of van een merk en model, op notice-facile.com.",
+      "fields": {
+        "device_id": {
+          "name": "Apparaat",
+          "description": "Apparaat waarvan je de handleiding wilt. Geef een apparaat of een merk op."
+        },
+        "brand": {
+          "name": "Merk",
+          "description": "Merk van het product, bijvoorbeeld Bosch."
+        },
+        "model": {
+          "name": "Model",
+          "description": "Modelnummer van het product, bijvoorbeeld SMV4HCX48E."
+        },
+        "language": {
+          "name": "Taal",
+          "description": "Taal van de handleidingpagina. Standaard de taal die in de integratie is gekozen."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Notice Facile is niet ingesteld."
+    },
+    "unknown_device": {
+      "message": "Onbekend apparaat: {device_id}."
+    },
+    "no_brand_model": {
+      "message": "Geen bruikbaar merk en model voor {device}."
+    },
+    "api_error": {
+      "message": "Kan notice-facile.com niet bereiken: {error}"
+    }
+  }
+}

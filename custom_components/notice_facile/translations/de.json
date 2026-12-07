@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notice Facile",
+        "description": "Findet die Bedienungsanleitung jedes Geräts (anhand von Hersteller und Modell) auf notice-facile.com. Es werden nur Hersteller und Modell übertragen.",
+        "data": {
+          "language": "Sprache"
+        },
+        "data_description": {
+          "language": "Sprache der Anleitungsseiten. Gibt es eine Anleitung nicht in dieser Sprache, wird die englische verwendet und die Seite in Ihrer Sprache angezeigt."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Notice Facile ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Notice Facile Optionen",
+        "description": "Findet die Bedienungsanleitung jedes Geräts (anhand von Hersteller und Modell) auf notice-facile.com. Es werden nur Hersteller und Modell übertragen.",
+        "data": {
+          "language": "Sprache"
+        },
+        "data_description": {
+          "language": "Sprache der Anleitungsseiten. Gibt es eine Anleitung nicht in dieser Sprache, wird die englische verwendet und die Seite in Ihrer Sprache angezeigt."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "manual": {
+        "name": "Bedienungsanleitung",
+        "state_attributes": {
+          "url": {
+            "name": "Link"
+          },
+          "manual_id": {
+            "name": "Anleitungs-ID"
+          },
+          "brand": {
+            "name": "Marke"
+          },
+          "model": {
+            "name": "Modell"
+          },
+          "category": {
+            "name": "Kategorie"
+          },
+          "document_languages": {
+            "name": "Sprachen des Dokuments"
+          },
+          "match": {
+            "name": "Übereinstimmung",
+            "state": {
+              "exact": "Exakt",
+              "close": "Ähnlich"
+            }
+          },
+          "language": {
+            "name": "Sprache"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "Englisch",
+        "fr": "Französisch",
+        "de": "Deutsch",
+        "es": "Spanisch",
+        "it": "Italienisch",
+        "nl": "Niederländisch",
+        "pl": "Polnisch",
+        "pt": "Portugiesisch"
+      }
+    }
+  },
+  "services": {
+    "lookup": {
+      "name": "Anleitung suchen",
+      "description": "Findet die Bedienungsanleitung eines Geräts oder einer Marke und eines Modells auf notice-facile.com.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Gerät, dessen Anleitung Sie suchen. Entweder ein Gerät oder eine Marke angeben."
+        },
+        "brand": {
+          "name": "Marke",
+          "description": "Marke des Produkts, z. B. Bosch."
+        },
+        "model": {
+          "name": "Modell",
+          "description": "Modellnummer des Produkts, z. B. SMV4HCX48E."
+        },
+        "language": {
+          "name": "Sprache",
+          "description": "Sprache der Anleitungsseite. Standard: die in der Integration gewählte Sprache."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Notice Facile ist nicht eingerichtet."
+    },
+    "unknown_device": {
+      "message": "Unbekanntes Gerät: {device_id}."
+    },
+    "no_brand_model": {
+      "message": "Keine verwendbare Marke und kein Modell für {device}."
+    },
+    "api_error": {
+      "message": "notice-facile.com ist nicht erreichbar: {error}"
+    }
+  }
+}

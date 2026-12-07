@@ -1,0 +1,13 @@
+{
+  "domain": "notice_facile",
+  "name": "Notice Facile",
+  "codeowners": ["@notice-facile"],
+  "config_flow": true,
+  "documentation": "https://github.com/notice-facile/ha-notice-facile",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/notice-facile/ha-notice-facile/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

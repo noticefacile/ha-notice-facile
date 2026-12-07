@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Notice Facile",
+        "description": "Trova il manuale d'uso di ciascun dispositivo (in base a marca e modello) su notice-facile.com. Vengono inviati solo marca e modello.",
+        "data": {
+          "language": "Lingua"
+        },
+        "data_description": {
+          "language": "Lingua delle pagine dei manuali. Se un manuale non esiste in questa lingua, si usa quello inglese e la pagina viene mostrata nella tua lingua."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Notice Facile è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni di Notice Facile",
+        "description": "Trova il manuale d'uso di ciascun dispositivo (in base a marca e modello) su notice-facile.com. Vengono inviati solo marca e modello.",
+        "data": {
+          "language": "Lingua"
+        },
+        "data_description": {
+          "language": "Lingua delle pagine dei manuali. Se un manuale non esiste in questa lingua, si usa quello inglese e la pagina viene mostrata nella tua lingua."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "manual": {
+        "name": "Manuale",
+        "state_attributes": {
+          "url": {
+            "name": "Link"
+          },
+          "manual_id": {
+            "name": "ID del manuale"
+          },
+          "brand": {
+            "name": "Marca"
+          },
+          "model": {
+            "name": "Modello"
+          },
+          "category": {
+            "name": "Categoria"
+          },
+          "document_languages": {
+            "name": "Lingue del documento"
+          },
+          "match": {
+            "name": "Corrispondenza",
+            "state": {
+              "exact": "Esatta",
+              "close": "Simile"
+            }
+          },
+          "language": {
+            "name": "Lingua"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "en": "Inglese",
+        "fr": "Francese",
+        "de": "Tedesco",
+        "es": "Spagnolo",
+        "it": "Italiano",
+        "nl": "Olandese",
+        "pl": "Polacco",
+        "pt": "Portoghese"
+      }
+    }
+  },
+  "services": {
+    "lookup": {
+      "name": "Cerca un manuale",
+      "description": "Trova il manuale d'uso di un dispositivo, o di una marca e un modello, su notice-facile.com.",
+      "fields": {
+        "device_id": {
+          "name": "Dispositivo",
+          "description": "Dispositivo di cui vuoi il manuale. Indica un dispositivo oppure una marca."
+        },
+        "brand": {
+          "name": "Marca",
+          "description": "Marca del prodotto, ad esempio Bosch."
+        },
+        "model": {
+          "name": "Modello",
+          "description": "Codice del modello, ad esempio SMV4HCX48E."
+        },
+        "language": {
+          "name": "Lingua",
+          "description": "Lingua della pagina del manuale. Predefinita: quella scelta nell'integrazione."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Notice Facile non è configurato."
+    },
+    "unknown_device": {
+      "message": "Dispositivo sconosciuto: {device_id}."
+    },
+    "no_brand_model": {
+      "message": "Nessuna marca o modello utilizzabile per {device}."
+    },
+    "api_error": {
+      "message": "Impossibile raggiungere notice-facile.com: {error}"
+    }
+  }
+}

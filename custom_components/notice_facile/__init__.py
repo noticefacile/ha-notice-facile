@@ -1,0 +1,75 @@
+"""The Notice Facile integration: user manuals for your devices."""
+
+from __future__ import annotations
+
+from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
+from homeassistant.core import CoreState, Event, HomeAssistant
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
+
+from .api import NoticeFacileClient
+from .const import CONF_LANGUAGE, DEFAULT_LANGUAGE, DOMAIN
+from .manager import NoticeFacileManager
+from .services import async_setup_services
+
+PLATFORMS: list[Platform] = [Platform.SENSOR]
+
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+
+type NoticeFacileConfigEntry = ConfigEntry[NoticeFacileManager]
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the integration actions."""
+    async_setup_services(hass)
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> bool:
+    """Set up Notice Facile from a config entry."""
+    integration = await async_get_integration(hass, DOMAIN)
+    client = NoticeFacileClient(
+        async_get_clientsession(hass),
+        user_agent=(
+            f"HomeAssistant-NoticeFacile/{integration.version} "
+            "(+https://github.com/notice-facile/ha-notice-facile)"
+        ),
+    )
+    language = entry.options.get(CONF_LANGUAGE, entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE))
+    manager = NoticeFacileManager(hass, client, language, entry.entry_id)
+    await manager.async_setup()
+    entry.runtime_data = manager
+
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # Network lookups only start once Home Assistant is fully started, so
+    # that every integration has registered its devices and startup is not
+    # slowed down.
+    if hass.state is CoreState.running:
+        manager.async_start()
+    else:
+
+        async def _async_start(_event: Event) -> None:
+            if entry.runtime_data is manager:
+                manager.async_start()
+
+        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _async_start))
+
+    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    return True
+
+
+async def _async_update_listener(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> None:
+    """Reload when the language is changed."""
+    await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_unload_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> bool:
+    """Unload a config entry."""
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded:
+        await entry.runtime_data.async_shutdown()
+    return unloaded

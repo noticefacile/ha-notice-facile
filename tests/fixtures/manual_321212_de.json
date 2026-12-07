@@ -1,0 +1,36 @@
+{
+ "id": 321212,
+ "brand": "BOSCH",
+ "model": "SMV4HCX48E",
+ "title": "BOSCH SMV4HCX48E",
+ "category": "Lave-vaisselle",
+ "url": "https://www.notice-facile.com/de/handbuch/321212/bosch+smv4hcx48e",
+ "languages": [
+  "cs",
+  "en",
+  "fr",
+  "lv",
+  "nl",
+  "ro",
+  "sv"
+ ],
+ "faq": [
+  {
+   "q": "Comment régler l'adoucisseur d'eau ?",
+   "a": "Pour régler l'adoucisseur, maintenez la touche Setup 3 sec. enfoncée pendant 3 secondes pour accéder aux réglages de base. Le réglage Hxx apparaît. Appuyez sur Start jusqu'à atteindre la valeur correspondant à la dureté de votre eau (de H00 à H07). Confirmez en maintenant Setup 3 sec. enfoncé pendant 3 secondes."
+  },
+  {
+   "q": "Comment ajouter du sel spécial ?",
+   "a": "Dévissez le couvercle du réservoir de sel spécial situé dans la cuve. Remplissez complètement le réservoir avec du sel spécial pour lave-vaisselle, puis refermez le couvercle. Lancez immédiatement un programme pour rincer le sel débordé."
+  }
+ ],
+ "faq_lang": "fr",
+ "specs": {
+  "Type de produit": "Lave-vaisselle encastrable",
+  "Marque": "BOSCH",
+  "Modèle": "SMV4HCX48E",
+  "Hauteur": "81,5 cm"
+ },
+ "specs_lang": "fr",
+ "source": "notice-facile.com"
+}
