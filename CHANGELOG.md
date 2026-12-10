@@ -15,6 +15,12 @@
   `after_dependencies`, not a requirement.
 - Diagnostics: Home Keeper counters (no ids).
 
+### Fixed
+
+- Reloading the integration, or changing an option, after a restart of Home Assistant no
+  longer logs the error "Unable to remove unknown job listener".
+- Removing the integration now also deletes its manual cache from `.storage`.
+
 ## 0.2.0 - 2026-12-07
 
 ### Added

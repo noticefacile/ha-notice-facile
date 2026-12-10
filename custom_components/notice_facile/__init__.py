@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, Platform
-from homeassistant.core import CoreState, Event, HomeAssistant
+from homeassistant.const import Platform
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.start import async_at_started
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.loader import async_get_integration
 
@@ -19,6 +21,8 @@ from .const import (
     DEFAULT_LANGUAGE,
     DEFAULT_MANUAL_DEVICES,
     DOMAIN,
+    STORAGE_KEY,
+    STORAGE_VERSION,
 )
 from .devices import ManualDevices, parent_device_id
 from .home_keeper import HomeKeeperLinks, async_remove_our_documents
@@ -73,18 +77,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
 
     # Network lookups only start once Home Assistant is fully started, so
     # that every integration has registered its devices and startup is not
-    # slowed down.
-    if hass.state is CoreState.running:
-        manager.async_start()
-        home_keeper.async_start()
-    else:
+    # slowed down. ``async_at_started`` runs the callback at once when Home
+    # Assistant already runs, and its unsubscribe stays valid after the event
+    # has fired (a bare ``async_listen_once`` logs an error when it is removed
+    # at unload after having fired, i.e. on every reload or option change).
+    @callback
+    def _async_start(_hass: HomeAssistant) -> None:
+        if entry.runtime_data is manager:
+            manager.async_start()
+            home_keeper.async_start()
 
-        async def _async_start(_event: Event) -> None:
-            if entry.runtime_data is manager:
-                manager.async_start()
-                home_keeper.async_start()
-
-        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _async_start))
+    entry.async_on_unload(async_at_started(hass, _async_start))
 
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True
@@ -104,8 +107,9 @@ async def _async_update_listener(hass: HomeAssistant, entry: NoticeFacileConfigE
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> None:
-    """Remove our links from Home Keeper when the integration is removed."""
+    """Clean up when the integration is removed: our links in Home Keeper, the cache."""
     await async_remove_our_documents(hass)
+    await Store(hass, STORAGE_VERSION, STORAGE_KEY).async_remove()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> bool:

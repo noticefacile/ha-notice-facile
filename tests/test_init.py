@@ -7,9 +7,10 @@ from unittest.mock import patch
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED, EntityCategory
+from homeassistant.core import CoreState, HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
+import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_fire_time_changed,
@@ -248,6 +249,42 @@ async def test_unload(hass: HomeAssistant, mock_entry: MockConfigEntry) -> None:
     await setup_entry(hass, mock_entry)
     assert await hass.config_entries.async_unload(mock_entry.entry_id)
     assert mock_entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_reload_after_startup_logs_no_error(
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Set up before Home Assistant started, then reloaded: no listener error.
+
+    Seen in a real instance: every option change after a restart logged
+    "Unable to remove unknown job listener" for the startup listener.
+    """
+    hass.set_state(CoreState.not_running)
+    await setup_entry(hass, mock_entry)
+    hass.set_state(CoreState.running)
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_STARTED)
+    await drain(hass)
+    assert mock_entry.runtime_data._started
+
+    assert await hass.config_entries.async_reload(mock_entry.entry_id)
+    await drain(hass)
+    assert mock_entry.state is ConfigEntryState.LOADED
+    assert "Unable to remove unknown job listener" not in caplog.text
+
+
+async def test_removing_the_integration_removes_the_cache(
+    hass: HomeAssistant, hass_storage: dict, mock_entry: MockConfigEntry
+) -> None:
+    """Nothing of ours is left in .storage once the integration is removed."""
+    await setup_entry(hass, mock_entry)
+    assert await hass.config_entries.async_unload(mock_entry.entry_id)
+    assert "notice_facile.cache" in hass_storage
+    assert await hass.config_entries.async_remove(mock_entry.entry_id)
+    await hass.async_block_till_done()
+    assert "notice_facile.cache" not in hass_storage
 
 
 async def test_old_cache_entries_are_purged(
