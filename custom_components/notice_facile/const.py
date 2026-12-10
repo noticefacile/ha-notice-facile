@@ -15,6 +15,10 @@ CONF_LANGUAGE: Final = "language"
 # whose "Visit" button opens the manual page.
 CONF_MANUAL_DEVICES: Final = "manual_devices"
 DEFAULT_MANUAL_DEVICES: Final = True
+# Add a "User manual (Notice Facile)" link to each Home Keeper appliance whose
+# device has a manual (see home_keeper.py). Off by default.
+CONF_HOME_KEEPER: Final = "home_keeper_links"
+DEFAULT_HOME_KEEPER: Final = False
 MANUFACTURER: Final = "Notice Facile"
 
 # Languages offered in the configuration flow (manual page language).

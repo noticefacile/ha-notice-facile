@@ -12,13 +12,16 @@ from homeassistant.loader import async_get_integration
 
 from .api import NoticeFacileClient
 from .const import (
+    CONF_HOME_KEEPER,
     CONF_LANGUAGE,
     CONF_MANUAL_DEVICES,
+    DEFAULT_HOME_KEEPER,
     DEFAULT_LANGUAGE,
     DEFAULT_MANUAL_DEVICES,
     DOMAIN,
 )
 from .devices import ManualDevices, parent_device_id
+from .home_keeper import HomeKeeperLinks, async_remove_our_documents
 from .manager import NoticeFacileManager
 from .services import async_setup_services
 
@@ -57,6 +60,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
     else:
         manual_devices.async_remove_all()
 
+    # Optional links in Home Keeper: no call at all when the option is off and
+    # none of our links is left there.
+    home_keeper = HomeKeeperLinks(
+        hass, manager, entry.options.get(CONF_HOME_KEEPER, DEFAULT_HOME_KEEPER)
+    )
+    await home_keeper.async_setup()
+    manager.home_keeper = home_keeper
+    entry.async_on_unload(home_keeper.async_unload)
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     # Network lookups only start once Home Assistant is fully started, so
@@ -64,11 +76,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry)
     # slowed down.
     if hass.state is CoreState.running:
         manager.async_start()
+        home_keeper.async_start()
     else:
 
         async def _async_start(_event: Event) -> None:
             if entry.runtime_data is manager:
                 manager.async_start()
+                home_keeper.async_start()
 
         entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _async_start))
 
@@ -87,6 +101,11 @@ async def async_remove_config_entry_device(
 async def _async_update_listener(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> None:
     """Reload when an option is changed."""
     await hass.config_entries.async_reload(entry.entry_id)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> None:
+    """Remove our links from Home Keeper when the integration is removed."""
+    await async_remove_our_documents(hass)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: NoticeFacileConfigEntry) -> bool:

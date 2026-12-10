@@ -6,7 +6,7 @@ import asyncio
 import contextlib
 from datetime import datetime, timedelta
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
@@ -30,6 +30,9 @@ from .const import (
     STORAGE_VERSION,
 )
 from .matching import Match, _compact, model_candidates, normalize_brand, pick_best
+
+if TYPE_CHECKING:
+    from .home_keeper import HomeKeeperLinks
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -126,6 +129,8 @@ class NoticeFacileManager:
         self._worker_running = False
         self._unsubs: list[CALLBACK_TYPE] = []
         self.stats = {"requests_saved_by_cache": 0, "lookups": 0, "errors": 0}
+        # Optional links in Home Keeper (set up next to the manager).
+        self.home_keeper: HomeKeeperLinks | None = None
 
     # ------------------------------------------------------------------ setup
 

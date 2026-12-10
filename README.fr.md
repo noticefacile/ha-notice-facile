@@ -112,6 +112,22 @@ data:
 response_variable: notice
 ```
 
+### Home Keeper (facultatif)
+
+Avec [Home Keeper](https://github.com/prestomation/ha-home-keeper), Notice Facile peut
+ajouter la notice à vos appareils dans Home Keeper : option **Ajouter le lien de la
+notice dans Home Keeper**, via **Configurer** sur la carte de l'intégration. Elle est
+désactivée par défaut et n'apparaît que si Home Keeper est chargé.
+
+- Chaque appareil de Home Keeper dont l'appareil Home Assistant a une notice reçoit un
+  seul lien, *Mode d'emploi (Notice Facile)*, mis à jour si la page de la notice change.
+- Vos propres documents ne sont jamais modifiés ni supprimés. Un lien que vous supprimez
+  n'est pas remis ; un lien renommé garde votre nom.
+- Désactiver l'option, ou supprimer Notice Facile, retire nos liens et eux seuls (ils sont
+  reconnus à leur identifiant de document `notice_facile_manual`).
+- Seules les actions publiques de Home Keeper sont utilisées ; rien n'est à installer de
+  son côté.
+
 ## Confidentialité
 
 - Seuls la **marque et le modèle** de vos appareils sont envoyés à l'API de Notice Facile,

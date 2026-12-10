@@ -23,11 +23,13 @@
         "description": "Wyszukuje instrukcję obsługi każdego urządzenia (na podstawie marki i modelu) w serwisie notice-facile.com. Wysyłane są tylko marka i model.",
         "data": {
           "language": "Język",
-          "manual_devices": "Urządzenia instrukcji"
+          "manual_devices": "Urządzenia instrukcji",
+          "home_keeper_links": "Dodaj link do instrukcji w Home Keeper"
         },
         "data_description": {
           "language": "Język stron z instrukcjami. Jeśli instrukcja nie istnieje w tym języku, używana jest wersja angielska, a strona wyświetla się w Twoim języku.",
-          "manual_devices": "Dodaje urządzenie „Instrukcja …”, połączone z każdym urządzeniem, które ma instrukcję. Link na jego stronie otwiera instrukcję."
+          "manual_devices": "Dodaje urządzenie „Instrukcja …”, połączone z każdym urządzeniem, które ma instrukcję. Link na jego stronie otwiera instrukcję.",
+          "home_keeper_links": "Dodaje link „Instrukcja obsługi (Notice Facile)” do każdego urządzenia w Home Keeper, które ma instrukcję. Twoje własne dokumenty nigdy nie są zmieniane. Wyłączenie usuwa tylko te linki."
         }
       }
     }
@@ -35,6 +37,9 @@
   "device": {
     "manual": {
       "name": "Instrukcja {device}"
+    },
+    "home_keeper_document": {
+      "name": "Instrukcja obsługi (Notice Facile)"
     }
   },
   "entity": {

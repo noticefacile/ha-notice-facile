@@ -23,11 +23,13 @@
         "description": "Findet die Bedienungsanleitung jedes Geräts (anhand von Hersteller und Modell) auf notice-facile.com. Es werden nur Hersteller und Modell übertragen.",
         "data": {
           "language": "Sprache",
-          "manual_devices": "Anleitungsgeräte"
+          "manual_devices": "Anleitungsgeräte",
+          "home_keeper_links": "Link zur Anleitung in Home Keeper hinzufügen"
         },
         "data_description": {
           "language": "Sprache der Anleitungsseiten. Gibt es eine Anleitung nicht in dieser Sprache, wird die englische verwendet und die Seite in Ihrer Sprache angezeigt.",
-          "manual_devices": "Fügt ein Gerät „Anleitung …“ hinzu, das mit jedem Gerät mit Anleitung verbunden ist. Der Link auf seiner Seite öffnet die Anleitung."
+          "manual_devices": "Fügt ein Gerät „Anleitung …“ hinzu, das mit jedem Gerät mit Anleitung verbunden ist. Der Link auf seiner Seite öffnet die Anleitung.",
+          "home_keeper_links": "Fügt jedem Gerät in Home Keeper, für das es eine Anleitung gibt, einen Link „Bedienungsanleitung (Notice Facile)“ hinzu. Eigene Dokumente werden nie geändert. Beim Ausschalten werden nur diese Links entfernt."
         }
       }
     }
@@ -35,6 +37,9 @@
   "device": {
     "manual": {
       "name": "Anleitung {device}"
+    },
+    "home_keeper_document": {
+      "name": "Bedienungsanleitung (Notice Facile)"
     }
   },
   "entity": {

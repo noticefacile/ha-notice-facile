@@ -23,11 +23,13 @@
         "description": "Zoekt de handleiding van elk apparaat (op basis van merk en model) op notice-facile.com. Alleen merk en model worden verstuurd.",
         "data": {
           "language": "Taal",
-          "manual_devices": "Handleidingapparaten"
+          "manual_devices": "Handleidingapparaten",
+          "home_keeper_links": "Link naar de handleiding toevoegen in Home Keeper"
         },
         "data_description": {
           "language": "Taal van de handleidingpagina's. Bestaat een handleiding niet in deze taal, dan wordt de Engelse gebruikt en wordt de pagina in jouw taal getoond.",
-          "manual_devices": "Voegt een apparaat \"Handleiding …\" toe, verbonden met elk apparaat dat een handleiding heeft. De link op de pagina opent de handleiding."
+          "manual_devices": "Voegt een apparaat \"Handleiding …\" toe, verbonden met elk apparaat dat een handleiding heeft. De link op de pagina opent de handleiding.",
+          "home_keeper_links": "Voegt een link \"Gebruikershandleiding (Notice Facile)\" toe aan elk apparaat in Home Keeper dat een handleiding heeft. Je eigen documenten worden nooit gewijzigd. Uitschakelen verwijdert alleen deze links."
         }
       }
     }
@@ -35,6 +37,9 @@
   "device": {
     "manual": {
       "name": "Handleiding {device}"
+    },
+    "home_keeper_document": {
+      "name": "Gebruikershandleiding (Notice Facile)"
     }
   },
   "entity": {

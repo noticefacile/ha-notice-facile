@@ -21,4 +21,5 @@ async def async_get_config_entry_diagnostics(
         "pending_lookups": manager.pending,
         "cache": manager.cache_summary(),
         "stats": dict(manager.stats),
+        "home_keeper": manager.home_keeper.as_diagnostics() if manager.home_keeper else None,
     }

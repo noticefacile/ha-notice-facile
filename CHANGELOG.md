@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 - 2026-12-10
+
+### Added
+
+- Optional link of each manual in [Home Keeper](https://github.com/prestomation/ha-home-keeper):
+  with the new option *Add the manual link in Home Keeper* (off by default, shown only when
+  Home Keeper is loaded), each Home Keeper appliance whose device has a manual gets one
+  *User manual (Notice Facile)* link document. It uses the public Home Keeper actions only,
+  with the fixed document id `notice_facile_manual`: no duplicate across restarts and
+  reloads, the URL is updated when the manual changes, the user's documents are never
+  touched, a link deleted by the user is not added back. Turning the option off, or
+  removing the integration, removes our links only. Home Keeper is an optional
+  `after_dependencies`, not a requirement.
+- Diagnostics: Home Keeper counters (no ids).
+
 ## 0.2.0 - 2026-12-07
 
 ### Added

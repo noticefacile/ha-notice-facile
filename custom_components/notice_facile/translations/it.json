@@ -23,11 +23,13 @@
         "description": "Trova il manuale d'uso di ciascun dispositivo (in base a marca e modello) su notice-facile.com. Vengono inviati solo marca e modello.",
         "data": {
           "language": "Lingua",
-          "manual_devices": "Dispositivi manuale"
+          "manual_devices": "Dispositivi manuale",
+          "home_keeper_links": "Aggiungi il link al manuale in Home Keeper"
         },
         "data_description": {
           "language": "Lingua delle pagine dei manuali. Se un manuale non esiste in questa lingua, si usa quello inglese e la pagina viene mostrata nella tua lingua.",
-          "manual_devices": "Aggiunge un dispositivo «Manuale …», collegato a ogni dispositivo che ha un manuale. Il link della sua pagina apre il manuale."
+          "manual_devices": "Aggiunge un dispositivo «Manuale …», collegato a ogni dispositivo che ha un manuale. Il link della sua pagina apre il manuale.",
+          "home_keeper_links": "Aggiunge un link \"Manuale d'uso (Notice Facile)\" a ogni elettrodomestico di Home Keeper che ha un manuale. I tuoi documenti non vengono mai modificati. Disattivando l'opzione vengono rimossi solo questi link."
         }
       }
     }
@@ -35,6 +37,9 @@
   "device": {
     "manual": {
       "name": "Manuale {device}"
+    },
+    "home_keeper_document": {
+      "name": "Manuale d'uso (Notice Facile)"
     }
   },
   "entity": {

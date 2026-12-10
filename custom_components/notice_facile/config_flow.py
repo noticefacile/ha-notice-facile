@@ -20,13 +20,16 @@ from homeassistant.helpers.selector import (
 import voluptuous as vol
 
 from .const import (
+    CONF_HOME_KEEPER,
     CONF_LANGUAGE,
     CONF_MANUAL_DEVICES,
+    DEFAULT_HOME_KEEPER,
     DEFAULT_LANGUAGE,
     DEFAULT_MANUAL_DEVICES,
     DOMAIN,
     LANGUAGES,
 )
+from .home_keeper import home_keeper_available
 
 LANGUAGE_SELECTOR = SelectSelector(
     SelectSelectorConfig(
@@ -41,13 +44,15 @@ def _language_schema(default: str) -> vol.Schema:
     return vol.Schema({vol.Required(CONF_LANGUAGE, default=default): LANGUAGE_SELECTOR})
 
 
-def _options_schema(language: str, manual_devices: bool) -> vol.Schema:
-    return vol.Schema(
-        {
-            vol.Required(CONF_LANGUAGE, default=language): LANGUAGE_SELECTOR,
-            vol.Required(CONF_MANUAL_DEVICES, default=manual_devices): BooleanSelector(),
-        }
-    )
+def _options_schema(language: str, manual_devices: bool, home_keeper: bool | None) -> vol.Schema:
+    """Options; the Home Keeper option only when Home Keeper is loaded."""
+    schema: dict[Any, Any] = {
+        vol.Required(CONF_LANGUAGE, default=language): LANGUAGE_SELECTOR,
+        vol.Required(CONF_MANUAL_DEVICES, default=manual_devices): BooleanSelector(),
+    }
+    if home_keeper is not None:
+        schema[vol.Required(CONF_HOME_KEEPER, default=home_keeper)] = BooleanSelector()
+    return vol.Schema(schema)
 
 
 class NoticeFacileConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -72,17 +77,24 @@ class NoticeFacileConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class NoticeFacileOptionsFlow(OptionsFlow):
-    """Change the language and the manual devices after setup."""
+    """Change the language, the manual devices and the Home Keeper links after setup."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Manage the options."""
+        home_keeper = self.config_entry.options.get(CONF_HOME_KEEPER, DEFAULT_HOME_KEEPER)
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            # Hidden when Home Keeper is not loaded: keep the previous choice.
+            return self.async_create_entry(data={CONF_HOME_KEEPER: home_keeper, **user_input})
 
         current = self.config_entry.options.get(
             CONF_LANGUAGE, self.config_entry.data.get(CONF_LANGUAGE, DEFAULT_LANGUAGE)
         )
         manual_devices = self.config_entry.options.get(CONF_MANUAL_DEVICES, DEFAULT_MANUAL_DEVICES)
         return self.async_show_form(
-            step_id="init", data_schema=_options_schema(current, manual_devices)
+            step_id="init",
+            data_schema=_options_schema(
+                current,
+                manual_devices,
+                home_keeper if home_keeper_available(self.hass) else None,
+            ),
         )

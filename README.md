@@ -65,7 +65,8 @@ the first pass takes a few minutes (one request every 2 seconds at most); after 
 results come from the cache.
 
 The language can be changed later with **Configure** on the integration card. The
-manual devices can be turned off there as well (the sensors stay).
+manual devices can be turned off there as well (the sensors stay), and the
+[Home Keeper links](#home-keeper-optional) turned on.
 
 ## Usage
 
@@ -128,6 +129,30 @@ Every device with a manual is listed by name, sorted, with a link to its manual.
 <p align="center">
   <img src="docs/images/manuals-card.svg" alt="Markdown card listing all manuals (mockup)" width="380">
 </p>
+
+### Home Keeper (optional)
+
+If you use [Home Keeper](https://github.com/prestomation/ha-home-keeper), Notice Facile
+can add the manual to your appliances there. Turn on **Add the manual link in Home
+Keeper** with **Configure** on the integration card. The option is off by default and is
+only shown when Home Keeper is loaded.
+
+- Each Home Keeper appliance whose device has a manual gets one link document, *User
+  manual (Notice Facile)* (named in the language of Home Assistant). Virtual appliances
+  work too, through the device that Home Keeper creates for them.
+- The link is added once. It is updated if the manual page changes, and removed if the
+  device has no manual any more. Your own documents are never changed or removed.
+- If you delete the link in Home Keeper, it is not added back. If you rename it, the new
+  name is kept.
+- Appliances that are archived, or whose documents are managed by another integration,
+  are left alone. An appliance that already links to the same page is left alone too.
+- Turning the option off, or removing Notice Facile, removes our links, and only them.
+- This uses the public Home Keeper actions (`list_assets`, `add_asset_document`,
+  `update_asset_document`, `remove_asset_document`). Nothing is needed on the Home Keeper
+  side and Home Keeper is not a requirement. Nothing is sent to notice-facile.com for it.
+
+How our links are recognised: they all have the document id `notice_facile_manual`.
+A document with another id is never touched.
 
 ### The `notice_facile.lookup` action
 
@@ -223,8 +248,9 @@ per IP). If the API answers *429 Too Many Requests*, lookups pause for the reque
 
 ## Removal
 
-Delete the integration from **Settings > Devices & services**. The Manual sensors and
-the manual devices are removed; your devices themselves are not affected. With HACS, then remove the repository.
+Delete the integration from **Settings > Devices & services**. The Manual sensors, the
+manual devices and our links in Home Keeper are removed; your devices themselves are not
+affected. With HACS, then remove the repository.
 
 ## Development
 
